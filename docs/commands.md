@@ -190,6 +190,13 @@ BROADCAST_TOPOLOGY=fanout BROADCAST_FANOUT=3 ./lab test broadcast --node-count 2
 ./lab test broadcast --node-count 5 --rate 100 --time-limit 20 --nemesis partition
 ```
 
+`BROADCAST_BATCH_MS` 控制每个邻居的批量发送等待，默认 100 毫秒，必须是正整数。
+调小窗口会略增消息数，但传播延迟下降；25 节点验收参数下可以这样对比：
+
+```sh
+BROADCAST_BATCH_MS=30 ./lab test broadcast --node-count 25 --time-limit 20 --rate 100 --latency 100
+```
+
 ## 基础设施测试
 
 ```sh

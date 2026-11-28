@@ -5,6 +5,7 @@ import io.github.origincoding.gossipglomers.runtime.ErrorCode
 import io.github.origincoding.gossipglomers.runtime.Node
 import io.github.origincoding.gossipglomers.runtime.RpcException
 import io.github.origincoding.gossipglomers.runtime.RpcTimeoutException
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
@@ -24,7 +25,11 @@ data class GossipBody(val messages: Set<Long>)
 @Serializable
 data class TopologyBody(val topology: Map<String, List<String>>)
 
-class BroadcastNode(private val node: Node, private val topology: Topology = Topology.Star) {
+class BroadcastNode(
+    private val node: Node,
+    private val topology: Topology = Topology.Star,
+    private val batchDelay: Duration = 100.milliseconds,
+) {
     private class Outbox {
         val messages = mutableSetOf<Long>()
         val wakeups = Channel<Unit>(Channel.CONFLATED)
@@ -71,7 +76,7 @@ class BroadcastNode(private val node: Node, private val topology: Topology = Top
 
     private suspend fun replicate(neighbor: String, outbox: Outbox) {
         for (signal in outbox.wakeups) {
-            delay(100.milliseconds)
+            delay(batchDelay)
             if (outbox.messages.isEmpty()) continue
 
             // 等待 ACK 期间的新消息留在 outbox，不会被旧批次的确认清除。
