@@ -1,0 +1,218 @@
+{:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 206,
+         :ok-count 206,
+         :fail-count 0,
+         :info-count 0,
+         :by-f {:broadcast {:valid? true,
+                            :count 113,
+                            :ok-count 113,
+                            :fail-count 0,
+                            :info-count 0},
+                :read {:valid? true,
+                       :count 93,
+                       :ok-count 93,
+                       :fail-count 0,
+                       :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 1.0},
+ :net {:all {:send-count 1140,
+             :recv-count 1140,
+             :msg-count 1140,
+             :msgs-per-op 5.5339804},
+       :clients {:send-count 432, :recv-count 432, :msg-count 432},
+       :servers {:send-count 708,
+                 :recv-count 708,
+                 :msg-count 708,
+                 :msgs-per-op 3.4368932},
+       :valid? true},
+ :workload {:worst-stale ({:element 20,
+                           :outcome :stable,
+                           :stable-latency 201,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 77,
+                                                     :time 4518633765,
+                                                     :type :ok,
+                                                     :process 2,
+                                                     :f :add,
+                                                     :value 20},
+                           :last-absent #jepsen.history.Op{:index 80,
+                                                           :time 4720185043,
+                                                           :type :invoke,
+                                                           :process 4,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 68,
+                           :outcome :stable,
+                           :stable-latency 199,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 249,
+                                                     :time 12990710517,
+                                                     :type :ok,
+                                                     :process 4,
+                                                     :f :add,
+                                                     :value 68},
+                           :last-absent #jepsen.history.Op{:index 254,
+                                                           :time 13190487149,
+                                                           :type :invoke,
+                                                           :process 1,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 49,
+                           :outcome :stable,
+                           :stable-latency 198,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 171,
+                                                     :time 9364845799,
+                                                     :type :ok,
+                                                     :process 1,
+                                                     :f :add,
+                                                     :value 49},
+                           :last-absent #jepsen.history.Op{:index 176,
+                                                           :time 9563101882,
+                                                           :type :invoke,
+                                                           :process 4,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 100,
+                           :outcome :stable,
+                           :stable-latency 183,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 363,
+                                                     :time 18186993072,
+                                                     :type :ok,
+                                                     :process 1,
+                                                     :f :add,
+                                                     :value 100},
+                           :last-absent #jepsen.history.Op{:index 364,
+                                                           :time 18370384849,
+                                                           :type :invoke,
+                                                           :process 2,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 9,
+                           :outcome :stable,
+                           :stable-latency 183,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 33,
+                                                     :time 2127149425,
+                                                     :type :ok,
+                                                     :process 4,
+                                                     :f :add,
+                                                     :value 9},
+                           :last-absent #jepsen.history.Op{:index 38,
+                                                           :time 2310817314,
+                                                           :type :invoke,
+                                                           :process 1,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 70,
+                           :outcome :stable,
+                           :stable-latency 180,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 257,
+                                                     :time 13302617553,
+                                                     :type :ok,
+                                                     :process 2,
+                                                     :f :add,
+                                                     :value 70},
+                           :last-absent #jepsen.history.Op{:index 260,
+                                                           :time 13483425157,
+                                                           :type :invoke,
+                                                           :process 4,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 62,
+                           :outcome :stable,
+                           :stable-latency 174,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 221,
+                                                     :time 11477046540,
+                                                     :type :ok,
+                                                     :process 2,
+                                                     :f :add,
+                                                     :value 62},
+                           :last-absent #jepsen.history.Op{:index 222,
+                                                           :time 11651810179,
+                                                           :type :invoke,
+                                                           :process 3,
+                                                           :f :read,
+                                                           :value nil}}
+                          {:element 7,
+                           :outcome :stable,
+                           :stable-latency 172,
+                           :lost-latency nil,
+                           :known #jepsen.history.Op{:index 27,
+                                                     :time 1624432902,
+                                                     :type :ok,
+                                                     :process 1,
+                                                     :f :add,
+                                                     :value 7},
+                           :last-absent #jepsen.history.Op{:index 28,
+                                                           :time 1796796025,
+                                                           :type :invoke,
+                                                           :process 2,
+                                                           :f :read,
+                                                           :value nil}}),
+            :duplicated-count 0,
+            :valid? true,
+            :lost-count 0,
+            :lost (),
+            :stable-count 113,
+            :stale-count 47,
+            :stale (2
+                    4
+                    5
+                    7
+                    9
+                    10
+                    15
+                    18
+                    19
+                    20
+                    21
+                    23
+                    30
+                    31
+                    33
+                    36
+                    45
+                    49
+                    50
+                    52
+                    56
+                    57
+                    59
+                    60
+                    61
+                    62
+                    63
+                    65
+                    66
+                    67
+                    68
+                    69
+                    70
+                    71
+                    75
+                    83
+                    85
+                    86
+                    89
+                    90
+                    93
+                    95
+                    100
+                    101
+                    108
+                    109
+                    110),
+            :never-read-count 0,
+            :stable-latencies {0 0, 0.5 0, 0.95 180, 0.99 199, 1 201},
+            :attempt-count 113,
+            :never-read (),
+            :duplicated {}},
+ :valid? true}

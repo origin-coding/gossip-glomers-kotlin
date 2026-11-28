@@ -1,0 +1,8 @@
+workload: broadcast
+run-dir: store/broadcast/20261112T164216.347+0800
+started: 20261112T164216
+command: lein run test -w broadcast --bin /home/origin-coding/gossip-glomers-kotlin/build/install/gossip-glomers-kotlin/bin/gossip-glomers-kotlin --node-count 3 --time-limit 10 --node-count 25 --time-limit 20 --rate 100 --latency 100
+git: 90f8294
+jdk: openjdk version "25.0.5" 2026-10-20 LTS
+maelstrom: /home/origin-coding/tools/maelstrom-0.2.4/maelstrom
+environment: BROADCAST_TOPOLOGY not recorded (exploratory run)

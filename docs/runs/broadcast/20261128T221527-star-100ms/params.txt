@@ -1,0 +1,9 @@
+workload: broadcast
+run-dir: store/broadcast/20261128T221527.869+0800
+started: 20261128T221527
+command: lein run test -w broadcast --bin /home/origin-coding/gossip-glomers-kotlin/build/install/gossip-glomers-kotlin/bin/gossip-glomers-kotlin --node-count 25 --time-limit 20 --rate 100 --latency 100
+git: 635a567
+jdk: openjdk version "25.0.5" 2026-10-20 LTS
+maelstrom: /home/origin-coding/tools/maelstrom-0.2.4/maelstrom
+environment: BROADCAST_TOPOLOGY=star
+environment: BROADCAST_BATCH_MS=100 (default)
