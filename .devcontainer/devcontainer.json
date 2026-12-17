@@ -1,0 +1,7 @@
+{
+  "name": "Gossip Glomers Kotlin",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "ubuntu"
+}

@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gossip-glomers-kotlin:dev
+    working_dir: /workspace
+    init: true
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - .:/workspace
+      - gradle-cache:/home/ubuntu/.gradle
+
+volumes:
+  gradle-cache:

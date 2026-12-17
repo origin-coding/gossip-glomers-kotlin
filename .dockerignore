@@ -1,0 +1,10 @@
+.git
+.gradle
+.kotlin
+.idea
+build
+bin
+store
+results
+*.iml
+*.log
