@@ -133,7 +133,7 @@ for (signal in outbox.wakeups) {
 
 上一篇证明了“消息最终会到”；这篇证明“到得多快、花多少条”是另一个问题。4.6 条不是唯一答案，30ms 的 5.1 条才是这组参数下两个预算都过的点。把窗口做成参数（`BROADCAST_BATCH_MS`，默认 100ms），是为了让这个取舍可以被复现，而不是把 30ms 写死。
 
-下一篇是 GCounter。广播的集合合并是幂等的，所以重试很便宜；计数器不是——一次 `add` 重发就是多加一次。那道题会把“幂等”和“CAS”摆在台面上。
+下一篇是 [GCounter](https://github.com/origin-coding/gossip-glomers-kotlin/blob/main/blog/06-gcounter.md)。广播的集合合并是幂等的，所以重试很便宜；计数器不是——一次 `add` 重发就是多加一次。那道题会把“幂等”和“CAS”摆在台面上。
 
 ---
 

@@ -12,7 +12,7 @@
 | 1 · Echo              | 请求处理与标准输入输出协议                           |
 | 2 · Unique ID         | 使用 UUID v4 生成 ID                                 |
 | 3 · Broadcast         | 可选拓扑、集合去重、批量传播和退避重试               |
-| 4 · Grow-Only Counter | 基于 seq-kv 的读取与 CAS 更新                        |
+| 4 · Grow-Only Counter | seq-kv 上 CAS 重试、读屏障与超时边界                 |
 | 5 · Kafka             | 多节点日志；保留 direct、hash、batch 三种写入方式    |
 | 6 · Transactions      | 本地提交、版本化写集合、异步批量复制，目标为读已提交 |
 
@@ -21,17 +21,20 @@
 
 ## 使用
 
-在 WSL 中运行，需要 JDK 25 和 Maelstrom；项目自带 Gradle Wrapper。
+项目可在 Docker 容器中运行：JDK 25 和 Maelstrom 都装在镜像里，WSL 不需要安装。项目自带 Gradle Wrapper。
 
 ```sh
-./lab test echo --log-stderr
-./lab serve
+docker compose up -d
+docker compose exec dev ./gradlew test
+docker compose exec dev ./lab test echo --log-stderr
 ```
 
-单元测试不依赖 Maelstrom：
+若在已装好 JDK 25 和 Maelstrom 的 WSL 中直接运行，也可以执行：
 
 ```sh
 ./gradlew test
+./lab test echo --log-stderr
+./lab serve
 ```
 
 实验代码位于 `src/main/kotlin/io/github/origincoding/gossipglomers/challenges/`。

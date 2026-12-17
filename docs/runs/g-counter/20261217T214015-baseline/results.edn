@@ -1,0 +1,155 @@
+{:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true,
+              :exceptions ({:count 134,
+                            :class clojure.lang.ExceptionInfo,
+                            :example #jepsen.history.Op{:index 15,
+                                                        :time 76238741,
+                                                        :type :info,
+                                                        :process 2,
+                                                        :f :add,
+                                                        :value 3,
+                                                        :exception {:via [{:type clojure.lang.ExceptionInfo,
+                                                                           :message "throw+: {:type :rpc-error, :code 22, :name :precondition-failed, :definite? true, :body {:code 22, :text \"current value 2 is not 0\", :type \"error\", :msg_id 6, :in_reply_to 2}}",
+                                                                           :data {:type :rpc-error,
+                                                                                  :code 22,
+                                                                                  :name :precondition-failed,
+                                                                                  :definite? true,
+                                                                                  :body {:code 22,
+                                                                                         :text "current value 2 is not 0",
+                                                                                         :type "error",
+                                                                                         :msg_id 6,
+                                                                                         :in_reply_to 2}},
+                                                                           :at [slingshot.support$stack_trace
+                                                                                invoke
+                                                                                "support.clj"
+                                                                                201]}],
+                                                                    :trace [[slingshot.support$stack_trace
+                                                                             invoke
+                                                                             "support.clj"
+                                                                             201]
+                                                                            [maelstrom.client$throw_errors_BANG_
+                                                                             invokeStatic
+                                                                             "client.clj"
+                                                                             133]
+                                                                            [maelstrom.client$throw_errors_BANG_
+                                                                             invoke
+                                                                             "client.clj"
+                                                                             125]
+                                                                            [maelstrom.client$rpc_BANG_
+                                                                             invokeStatic
+                                                                             "client.clj"
+                                                                             150]
+                                                                            [maelstrom.client$rpc_BANG_
+                                                                             invoke
+                                                                             "client.clj"
+                                                                             140]
+                                                                            [maelstrom.workload.pn_counter$fn__20851$add_BANG___20852
+                                                                             invoke
+                                                                             "pn_counter.clj"
+                                                                             20]
+                                                                            [maelstrom.workload.pn_counter$fn__20851$add_BANG___20852
+                                                                             invoke
+                                                                             "pn_counter.clj"
+                                                                             20]
+                                                                            [maelstrom.workload.pn_counter$client$reify__20873
+                                                                             invoke_BANG_
+                                                                             "pn_counter.clj"
+                                                                             47]
+                                                                            [jepsen.client.Validate
+                                                                             invoke_BANG_
+                                                                             "client.clj"
+                                                                             87]
+                                                                            [jepsen.generator.interpreter.ClientWorker
+                                                                             invoke_BANG_
+                                                                             "interpreter.clj"
+                                                                             65]
+                                                                            [jepsen.generator.interpreter$spawn_worker$fn__13749$fn__13750
+                                                                             invoke
+                                                                             "interpreter.clj"
+                                                                             140]
+                                                                            [jepsen.generator.interpreter$spawn_worker$fn__13749
+                                                                             invoke
+                                                                             "interpreter.clj"
+                                                                             123]
+                                                                            [clojure.core$binding_conveyor_fn$fn__5842
+                                                                             invoke
+                                                                             "core.clj"
+                                                                             2047]
+                                                                            [clojure.lang.AFn
+                                                                             call
+                                                                             "AFn.java"
+                                                                             18]
+                                                                            [java.util.concurrent.FutureTask
+                                                                             run
+                                                                             "FutureTask.java"
+                                                                             328]
+                                                                            [java.util.concurrent.ThreadPoolExecutor
+                                                                             runWorker
+                                                                             "ThreadPoolExecutor.java"
+                                                                             1090]
+                                                                            [java.util.concurrent.ThreadPoolExecutor$Worker
+                                                                             run
+                                                                             "ThreadPoolExecutor.java"
+                                                                             614]
+                                                                            [java.lang.Thread
+                                                                             run
+                                                                             "Thread.java"
+                                                                             1474]],
+                                                                    :cause "throw+: {:type :rpc-error, :code 22, :name :precondition-failed, :definite? true, :body {:code 22, :text \"current value 2 is not 0\", :type \"error\", :msg_id 6, :in_reply_to 2}}",
+                                                                    :data {:type :rpc-error,
+                                                                           :code 22,
+                                                                           :name :precondition-failed,
+                                                                           :definite? true,
+                                                                           :body {:code 22,
+                                                                                  :text "current value 2 is not 0",
+                                                                                  :type "error",
+                                                                                  :msg_id 6,
+                                                                                  :in_reply_to 2}}},
+                                                        :error "indeterminate: throw+: {:type :rpc-error, :code 22, :name :precondition-failed, :definite? true, :body {:code 22, :text \"current value 2 is not 0\", :type \"error\", :msg_id 6, :in_reply_to 2}}"}})},
+ :stats {:valid? true,
+         :count 1983,
+         :ok-count 1849,
+         :fail-count 0,
+         :info-count 134,
+         :by-f {:add {:valid? true,
+                      :count 616,
+                      :ok-count 482,
+                      :fail-count 0,
+                      :info-count 134},
+                :read {:valid? true,
+                       :count 1367,
+                       :ok-count 1367,
+                       :fail-count 0,
+                       :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 0.9324256},
+ :net {:all {:send-count 9170,
+             :recv-count 9170,
+             :msg-count 9170,
+             :msgs-per-op 4.6243067},
+       :clients {:send-count 3972, :recv-count 3972, :msg-count 3972},
+       :servers {:send-count 5198,
+                 :recv-count 5198,
+                 :msg-count 5198,
+                 :msgs-per-op 2.621281},
+       :valid? true},
+ :workload {:valid? false,
+            :errors (#jepsen.history.Op{:index 3973,
+                                        :time 30012921201,
+                                        :type :ok,
+                                        :process 166,
+                                        :f :read,
+                                        :value 907,
+                                        :final? true}
+                     #jepsen.history.Op{:index 3974,
+                                        :time 30013039546,
+                                        :type :ok,
+                                        :process 149,
+                                        :f :read,
+                                        :value 907,
+                                        :final? true}),
+            :final-reads (907 907 910),
+            :acceptable ([910 1241])},
+ :valid? false}

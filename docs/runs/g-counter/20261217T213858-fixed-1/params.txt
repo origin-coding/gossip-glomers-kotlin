@@ -1,0 +1,7 @@
+workload: g-counter
+run-dir: store/g-counter/20261217T213858.197+0800
+started: 20261217T213858
+command: lein run test -w g-counter --bin /workspace/build/install/gossip-glomers-kotlin/bin/gossip-glomers-kotlin --node-count 3 --time-limit 10 --rate 100 --time-limit 20 --nemesis partition
+git: 2e22ce0
+jdk: openjdk version "25.0.5.1" 2026-11-17 LTS
+maelstrom: /home/ubuntu/tools/maelstrom-0.2.4/maelstrom

@@ -159,7 +159,7 @@ for (signal in outbox.wakeups) {
 
 `BroadcastNodeTest` 里有一条测试专门钉这个顺序：广播 1，拿到 `{1}`；广播 2，拿到 `{1}` 的重试（第一次 ACK 丢了）；把旧尝试的迟到响应喂回去，它不能确认新请求；再确认重试，才拿到 `{2}`；最后 `read` 是 `{1, 2}`。这条测试的名字叫 `lost ACK retries fixed batch and preserves messages received while waiting`。
 
-这段重试只对 gossip 开放。运行时不做自动重试，因为它不知道业务是否幂等；广播知道，所以它在自己的后台任务里重试。换到 g-counter 的 `add`，同样的重试就会多加一次，那是第 6 篇要处理的问题。
+这段重试只对 gossip 开放。运行时不做自动重试，因为它不知道业务是否幂等；广播知道，所以它在自己的后台任务里重试。换到 g-counter 的 `add`，同样的重试就会多加一次，那是[第 6 篇 GCounter](https://github.com/origin-coding/gossip-glomers-kotlin/blob/main/blog/06-gcounter.md)要处理的问题。
 
 ## 四、分区里的正确性
 

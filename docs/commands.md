@@ -10,7 +10,17 @@
 每次测试先增量构建，再运行 Maelstrom。省略实验名时默认使用 `echo`。
 可选实验：`echo`、`unique-id`、`broadcast`、`g-counter`、`kafka`、`txn`。
 默认测试 10 秒，Echo 使用 1 个节点，其余使用 3 个节点；追加参数直接传给 Maelstrom。
-这些默认值用于快速验证，完整验收参数按各实验题目设置。
+这些默认值用于快速验证，完整验收参数按各实验题目设置。以下命令可在 Docker 容器内执行：先在宿主机运行 `docker compose exec dev bash`，或在每条命令前加 `docker compose exec dev`。
+
+## GCounter（实验 4）
+
+官方验收参数（`lab` 默认使用 3 个节点，这里补上 rate、时长和分区）：
+
+```sh
+./lab test g-counter --rate 100 --time-limit 20 --nemesis partition
+```
+
+实现通过 `seq-kv` 维护一个共享计数器。`add` 只在 CAS 明确返回条件失败（错误码 22）时重读并重试；超时不会自动重试，避免一次增加被重复计算。`read` 会在读取计数前向 `read-barrier` 写一个唯一 token，把本节点的读视图推到当前位置，保证写入停止后的最终读准确。两轮验证结果和边界见 [GCounter 博客](../blog/06-gcounter.md)。
 
 Kafka 已完成到 5b，使用 `lin-kv` 共享日志和消费进度；按 5b 参数验收：
 
