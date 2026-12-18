@@ -227,13 +227,18 @@ BROADCAST_BATCH_MS=30 ./lab test broadcast --node-count 25 --time-limit 20 --rat
 
 ## 发布打包
 
-把博客整理成掘金 / CSDN 的发布包（去 H1、图片换占位符、生成摘要与清单）：
+把博客整理成掘金 / CSDN 的发布包（去 H1、图片换占位符、生成摘要与清单）。
+Python 实现都在发布 Skill 目录内：`.agents/skills/publish-blog/scripts/publish_pack.py` 和 `publish_links.py`。
+在项目根目录执行：
 
 ```sh
-./scripts/publish-pack blog/02-echo-uniqueid.md
+python3 .agents/skills/publish-blog/scripts/publish_pack.py blog/02-echo-uniqueid.md
+python3 .agents/skills/publish-blog/scripts/publish_links.py blog/02-echo-uniqueid.md
 ```
 
-输出在 `build/publish/<slug>/`，已被 `.gitignore` 忽略：
+输出在桌面的 `~/Desktop/<slug>/`（例如 `~/Desktop/06-gcounter/`），不写入仓库。
+Docker dev 容器把宿主机桌面挂载到 `/home/ubuntu/Desktop`；如果桌面在别处，可设 `DESKTOP_DIR` 后重启容器。
+脚本也保留了 `./scripts/publish-pack`、`./scripts/publish-links` 两个兼容启动壳，实际逻辑仍在本 Skill 中。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -242,9 +247,16 @@ BROADCAST_BATCH_MS=30 ./lab test broadcast --node-count 25 --time-limit 20 --rat
 | `body.md` | 正文，已去一级标题，图片换成 `__IMG_NN__` 占位符 |
 | `images.md` | 图片上传顺序与替换对照表 |
 | `images/` | 需要上传的原图 |
+| `links.md` | 两平台各自的系列内链替换表（由 `publish_links.py` 生成） |
 
 平台信息（栏目、标签、字数上限）写在 `blog/platforms.toml`，改一处两篇都跟着变。
 发布中遇到的问题记录在 [发布错误手册](publishing-errors.md)。
+
+整个发布流程（打包、人工上传、发布后回填上一篇/下一篇）封装在项目内 Skill：
+[.agents/skills/publish-blog/SKILL.md](../.agents/skills/publish-blog/SKILL.md)。它的脚本、平台参考和发布后互链流程都在 `.agents/skills/publish-blog/` 内。
+
+已发布文章的公开链接登记在 [blog/publications.toml](../blog/publications.toml)；用户发来新链接后，先登记再重跑该脚本。
+CSDN 的站内链接用同一账号的文章页，掘金的站内链接用同一平台的 `juejin.cn/post/...` 页，不能互相混用。
 
 ## 查看结果
 

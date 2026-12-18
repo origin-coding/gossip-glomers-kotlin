@@ -1,0 +1,27 @@
+# 已发布博客的公开链接登记，供发布后生成平台内链替换表。
+# 这里只记录公开主页和文章 URL，不记录密码、验证码、Cookie 或 Token。
+# 新文章发布后先把它在两个平台的 URL 补到 [posts.<slug>]，再运行 Skill 的 publish_links.py。
+
+[accounts]
+juejin = "https://juejin.cn/user/1203310612978252"
+csdn = "https://blog.csdn.net/qq_47993287"
+
+[posts.01-intro-setup]
+juejin = "https://juejin.cn/post/7708963436193660962"
+csdn = "https://blog.csdn.net/qq_47993287/article/details/170928317"
+
+[posts.02-echo-uniqueid]
+juejin = "https://juejin.cn/post/7709028054174564367"
+csdn = "https://blog.csdn.net/qq_47993287/article/details/170928925"
+
+[posts.03-runtime]
+juejin = "https://juejin.cn/post/7710790522994638890"
+csdn = "https://blog.csdn.net/qq_47993287/article/details/171216911"
+
+[posts.04-broadcast-correctness]
+juejin = "https://juejin.cn/post/7713690733777027123"
+csdn = "https://blog.csdn.net/qq_47993287/article/details/172125508"
+
+[posts.05-broadcast-performance]
+juejin = "https://juejin.cn/post/7713654918804996146"
+csdn = "https://blog.csdn.net/qq_47993287/article/details/172125531"

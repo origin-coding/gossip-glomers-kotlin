@@ -13,6 +13,7 @@ services:
       TZ: Asia/Shanghai
     volumes:
       - .:/workspace
+      - ${DESKTOP_DIR:-~/Desktop}:/home/ubuntu/Desktop
       - gradle-cache:/home/ubuntu/.gradle
 
 volumes:

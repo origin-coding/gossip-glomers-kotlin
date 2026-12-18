@@ -15,7 +15,7 @@ RUN set -eux; \
         /etc/apt/sources.list.d/ubuntu.sources; \
     apt-get update; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        bzip2 ca-certificates curl git graphviz gnuplot-nox util-linux; \
+        bzip2 ca-certificates curl git graphviz gnuplot-nox python3 util-linux; \
     rm -rf /var/lib/apt/lists/*; \
     mkdir -p /workspace; \
     chown ubuntu:ubuntu /workspace
